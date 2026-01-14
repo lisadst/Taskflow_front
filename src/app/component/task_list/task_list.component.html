@@ -1,0 +1,33 @@
+<form (ngSubmit)="createNewTask()">
+      <label for="title">Titre</label>
+      <input 
+        type="text" 
+        id="title" 
+        name="title"
+        required 
+        [(ngModel)]="newTask.title" />
+
+      <label for="description">Description</label>
+      <input 
+        type="text" 
+        id="description" 
+        name="description"
+        required 
+        [(ngModel)]="newTask.description" />
+
+      <button type="submit">Créer la tâche</button>
+    </form>
+    <ul>
+      <li *ngFor="let task of tasks">
+        {{ task.title }} - {{ task.description }}
+        <div class="status-slider">
+        <button
+            *ngFor="let status of ['A_FAIRE', 'EN_COURS', 'TERMINE']"
+            [class.active]="task.statut === status"
+            (click)="updateTaskStatut(task.id, status)">
+            {{ status }}
+        </button>
+        </div>
+        <button class="delete" (click)="deleteTask(task.id)">Supprimer</button>
+      </li>
+    </ul>
